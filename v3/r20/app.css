@@ -429,7 +429,7 @@ svg.rul text.tk{font-weight:500;fill:var(--muted);font-size:9px}
 .en-pan{margin:14px 14px calc(18px + env(safe-area-inset-bottom));padding:18px;border-radius:28px;border:1px solid rgba(255,255,255,.16);background:rgba(8,20,40,.82)}
 .en-aviso{font-size:12px;color:#D7E4F5;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;width:max-content;max-width:100%}
 .en-ola{font-size:19px;font-weight:600;margin:14px 0 12px;overflow-wrap:anywhere}
-.en-at{display:flex;margin-bottom:16px}.en-at button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;padding:8px 2px;border-left:1px solid rgba(255,255,255,.16)}.en-at button:first-child{border-left:0}
+
 .en .en-b1,.en .en-b2{display:block;width:100%;min-height:54px;border-radius:17px;font-weight:700;font-size:16px;padding:8px 14px}
 .en .en-b1{background:linear-gradient(100deg,#14B8A6,#84CC16);color:#06142A}.en .en-b1:disabled{background:#24344D;color:#A9B8CD}
 .en .en-b2{margin-top:10px;background:rgba(80,150,235,.18);color:#A9D2FF}

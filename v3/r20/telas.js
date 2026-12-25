@@ -79,7 +79,7 @@ function iniciaPV() {
 const caixa = (rot, corpo) => `<div class="box"><div class="lab">${rot}</div>${corpo}</div>`;
 /* lista de cartões no lugar de tabela larga, cabe em 320 px sem rolagem. A coluna ans responde ao método e vai à direita do nome, as outras ficam na linha de baixo */
 const tbl = (cols, rows, ans) => { const a = ans == null ? cols.length - 1 : ans; return `<div class="tl">${rows.map(r => `<div class="tr2"><b class="tn">${r[0]}</b><div class="tp"><span>${cols[a]}</span><b class="val">${r[a]}</b></div><div class="t2">${cols.map((c, k) => k === 0 || k === a ? '' : `<span class="kv"><i>${c}</i> <b class="val">${r[k]}</b></span>`).join('')}</div></div>`).join('')}</div>`; };
-const lista = us => `<ul>${us.map(x => `<li><span>${x[0]}</span><b class="val">${x[1]}</b></li>`).join('')}</ul>`;
+const lista = us => `<ul>${us.map(x => `<li><span>${x[0]}</span><b class="val${String(x[1]).replace(/<[^>]*>|&\w+;/g, '').length > 18 ? ' lg' : ''}">${x[1]}</b></li>`).join('')}</ul>`;
 const vazio = (tipo, txt) => `<div class="empty"><p style="margin:0">${txt}</p></div>`;
 const resumo = (rot, big, bigl, us) => `<div class="lab">${rot}</div><div class="big val">${big}</div><div class="bigl">${bigl}</div>${us ? lista(us) : ''}`;
 const erro = t => ({ res: `<div class="lab">Confira os números</div><div class="ans">${t}</div>`, det: '' });
@@ -146,7 +146,7 @@ function metodoCalc(k) {
   const d = DB.calc[k], met = DB.metodos.find(m => m.cod === d.m);
   $('#s-m').innerHTML = `
  <div class="bar"><button class="back" onclick="back()" aria-label="Voltar">${ic('left')}</button><span class="chip">${ic(c.i, 'width:15px;height:15px')} ${met.nome}</span></div>
- ${faixaFoto(FT.m[k])}
+ ${icS(k, 'topo')}
  <div class="q">${d.q}</div>
  <div class="result" id="mout" aria-live="polite"></div>
  <div class="box"><div class="lab">Seus parâmetros</div>${c.campos.map(f => campo(k, f)).join('')}<p class="hint" style="margin:0">${typeof c.dica === 'function' ? c.dica() : c.dica}</p></div>
@@ -471,9 +471,11 @@ function ruler(x, i) {
   const [q1, q2, q3] = x.q, sp = q3 - q1, lo = Math.min(q1 - sp * 0.8, x.v - sp * 0.15), hi = Math.max(q3 + sp * 0.8, x.v + sp * 0.15), X = v => 12 + (v - lo) / (hi - lo) * 276;
   const cols = x.b === 'alto' ? ['var(--q1)', 'var(--q2)', 'var(--q3)', 'var(--q4)'] : ['var(--q4)', 'var(--q3)', 'var(--q2)', 'var(--q1)'], p = [lo, q1, q2, q3, hi];
   const d = x.d, f = v => br(v, d), tk = [[q1, '1º quartil'], [q2, 'mediana'], [q3, '3º quartil']];
+  /* os rótulos guardam distância mínima entre si, a marca fica no valor */
+  const lx = tk.map(t => X(t[0])); lx[0] = Math.max(24, Math.min(lx[0], lx[1] - 46)); lx[2] = Math.min(276, Math.max(lx[2], lx[1] + 46)); lx[1] = Math.max(lx[0] + 46, Math.min(lx[1], lx[2] - 46));
   return `<svg class="rul" viewBox="0 0 300 62" role="img" aria-label="${esc(x.n)}: ${f(x.v)}${x.suf}, ${POSN[x.pos - 1]}"><defs><clipPath id="rc${i}"><rect x="12" y="20" width="276" height="12" rx="6"/></clipPath></defs>
   <g clip-path="url(#rc${i})">${cols.map((c, j) => `<rect x="${X(p[j])}" y="20" width="${X(p[j + 1]) - X(p[j])}" height="12" fill="${c}"/>`).join('')}</g>
-  ${tk.map(t => `<line x1="${X(t[0])}" x2="${X(t[0])}" y1="17" y2="35" stroke="var(--card)" stroke-width="2"/><text x="${X(t[0])}" y="47" text-anchor="middle">${f(t[0])}</text><text x="${X(t[0])}" y="58" text-anchor="middle" class="tk">${t[1]}</text>`).join('')}
+  ${tk.map((t, j) => `<line x1="${X(t[0])}" x2="${X(t[0])}" y1="17" y2="35" stroke="var(--card)" stroke-width="2"/><text x="${lx[j]}" y="47" text-anchor="middle">${f(t[0])}</text><text x="${lx[j]}" y="58" text-anchor="middle" class="tk">${t[1]}</text>`).join('')}
   <path d="M${X(x.v)} 14l-5-9h10z" fill="var(--navy)"/><circle cx="${X(x.v)}" cy="26" r="7" fill="var(--navy)" stroke="var(--card)" stroke-width="2.5"/></svg>`;
 }
 function benchBarra(b) { const c = [1, 2, 3, 4].map(p => b.ind.filter(x => x.pos === p).length); return `<div class="qb">${c.map((n, i) => n ? `<i style="flex:${n};background:${POSC[i]}"></i>` : '').join('')}</div><div class="qleg">${c.map((n, i) => `<span><i style="background:${POSC[i]}"></i>${POSN[i]} (${n})</span>`).join('')}</div>`; }

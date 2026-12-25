@@ -126,8 +126,8 @@ window.addEventListener('hashchange', rota);
 
 /* ---------- graficos ---------- */
 const card = a => `<button class="card" onclick="open_(${a.id})">${foto(FT.a[a.id] || FT.t[a.t])}<h3>${a.s}</h3><p>${a.p}</p></button>`;
-const simCard = x => `<button class="card" onclick="go('sim/${x[0]}')">${foto(FT.sim[x[0]])}<h3>${x[1]}</h3><p>${x[2]}</p></button>`;
-const mCard = k => { const c = CALC[k]; return `<button class="card" onclick="go('m/${k}')">${foto(FT.m[k])}<h3>${c.n}</h3><p>${c.sub}</p></button>`; };
+const simCard = x => `<button class="card ci" onclick="go('sim/${x[0]}')">${icS(x[0])}<h3>${x[1]}</h3><p>${x[2]}</p></button>`;
+const mCard = k => { const c = CALC[k]; return `<button class="card ci" onclick="go('m/${k}')">${icS(k)}<h3>${c.n}</h3><p>${c.sub}</p></button>`; };
 const SIMS = [['desc', 'Simulação de desconto', 'Quanto vender a mais para manter o lucro de contribuição'], ['alt', 'Alternativas ao desconto', 'Prazo, parcelas, brinde ou frete custam menos'], ['min', 'Preço mínimo', 'O menor preço que você pode praticar']];
 
 let figN = 0; const FIGS = {};
@@ -225,9 +225,9 @@ function home() {
  </div>
  <div class="sheetbody">
   <div class="sec"><h2>Meus acessos</h2><button class="link" onclick="go('analises')">Ver todos ${ic('right')}</button></div>
-  <div class="row">${DB.acessos.map(a => `<button class="acc" onclick="open_(${a.id})">${foto(FT.a[a.id])}<span>${a.n}</span></button>`).join('')}<button class="acc" onclick="go('sim')">${foto('estante')}<span>Simulações</span></button><button class="acc" onclick="go('bench')">${foto(FT.x.bench)}<span>Benchmarks do setor</span></button><button class="acc" onclick="go('noticias')">${foto(FT.x.noticias)}<span>Notícias do setor</span></button></div>
+  <div class="row">${DB.acessos.map(a => `<button class="acc" onclick="open_(${a.id})">${foto(FT.a[a.id])}<span>${a.n}</span></button>`).join('')}<button class="acc" onclick="go('sim')">${icS('sim', 'ac')}<span>Simulações</span></button><button class="acc" onclick="go('bench')">${foto(FT.x.bench)}<span>Benchmarks do setor</span></button><button class="acc" onclick="go('noticias')">${foto(FT.x.noticias)}<span>Notícias do setor</span></button></div>
   <div class="sec" style="margin-top:26px"><h2>Meus indicadores</h2></div>
-  <div class="kpis">${DB.painel.map(k => `<button class="kpi" onclick="open_(${k.id})"><span class="n">${k.n}</span><span class="v val">${k.v}</span><span class="d">${k.d}</span><span class="f">${k.f}</span></button>`).join('')}</div>
+  <div id="painelp">${painelP()}</div>
   <div class="sec" style="margin-top:30px"><div><h2>Análises para você</h2><p>O que a Ada já responde sobre a ${DB.meta.curto}</p></div></div>
   <div class="row">${[3, 7, 16, 101, 10, 13].map(i => card(byId(i))).join('')}</div>
   <div class="cta">${foto('painel')}<h3>${p.cta}</h3><button onclick="cta()">${p.b}</button></div>
@@ -280,7 +280,7 @@ function busca(v) {
   if (!toks.length) { res.innerHTML = ''; cat.style.display = ''; return; }
   cat.style.display = 'none';
   const hit = IDX.map(it => ({ it, n: toks.reduce((s, t) => s + (it.forte.includes(t) ? 3 : it.x.includes(t) ? 1 : -99), 0) })).filter(h => h.n > 0).sort((a, b) => b.n - a.n).slice(0, 30);
-  res.innerHTML = `<div class="results">${hit.length ? `<div class="recent" style="margin:0">${hit.map(h => `<button onclick="go('${h.it.r}')">${mini(fotoR(h.it.r))}<span><b>${h.it.s}</b><small>${h.it.p}</small></span><span class="go">${ic('right')}</span></button>`).join('')}</div>` : `<div class="empty"><p style="margin:0 0 14px">Essa análise não está nesta demonstração. A Ada responde perguntas como essa com os dados da sua empresa, e o botão abre o WhatsApp com a mensagem pronta para você começar a conversa.</p><button class="btn" onclick="waPergunta(document.getElementById('q').value.trim())">${ic('chat')} Falar com a Ada</button></div>`}</div>`;
+  res.innerHTML = `<div class="results">${hit.length ? `<div class="recent" style="margin:0">${hit.map(h => `<button onclick="go('${h.it.r}')">${miniR(h.it.r)}<span><b>${h.it.s}</b><small>${h.it.p}</small></span><span class="go">${ic('right')}</span></button>`).join('')}</div>` : `<div class="empty"><p style="margin:0 0 14px">Essa análise não está nesta demonstração. A Ada responde perguntas como essa com os dados da sua empresa, e o botão abre o WhatsApp com a mensagem pronta para você começar a conversa.</p><button class="btn" onclick="waPergunta(document.getElementById('q').value.trim())">${ic('chat')} Falar com a Ada</button></div>`}</div>`;
 }
 
 /* ---------- detalhe ---------- */
@@ -291,7 +291,7 @@ function detalhe(id) {
  ${faixaFoto(FT.a[a.id] || FT.t[a.t])}
  <div class="q">${a.q}</div>
  ${rc === 'calculada' ? skelA(id) : `<div class="box"><div class="lab">Resposta da Ada</div><div class="big val">${a.k}</div><div class="bigl">${a.kl}</div><div class="ans">${a.r}</div></div>`}
- ${rc === 'calculada' ? '' : a.cs.map(c => `<div class="box"><div class="lab">${c.u}</div>${chart(c)}</div>`).join('')}${rc === 'bloco' ? skelA(id) : ''}
+ ${rc === 'calculada' ? '' : a.cs.map((c, i) => (rc ? `<div class="box"><div class="lab">${c.u}</div>${chart(c)}</div>` : caixaG(a, i))).join('')}${rc === 'bloco' ? skelA(id) : ''}
  ${a.falta ? `<div class="box"><div class="lab">Para ir além</div><div class="ans">${a.falta}</div></div>` : ''}
  ${a.pbase ? `<div class="box"><div class="lab">Período e base de cálculo</div><div class="nota" style="margin:0">${a.pbase}</div></div>` : ''}
  <div class="box"><div class="lab">De onde vem</div><div class="files">${a.f.map(f => `<span class="file">${ic('file')}${f}</span>`).join('')}</div></div>
@@ -315,7 +315,7 @@ function sim() {
   const pm = DB.par && DB.par.MARGEM_CONTRIB_MINIMA; if (pm && pm.v !== undefined && !TOC['minmg']) V.min.mg = String(pm.v).replace('.', ',');   /* a margem mínima vem do parâmetro da Ada; sem ele, o app pede */
   $('#s-sim').innerHTML = `
  <div class="pad"><div class="eyebrow">Simulações de preço</div><h1>Simule antes de <em>decidir</em></h1></div>
- ${faixaFoto(FT.sim[k])}<div class="seg">${[['desc', 'Desconto'], ['alt', 'Alternativas'], ['min', 'Preço mínimo']].map(x => `<button class="${k === x[0] ? 'on' : ''}" onclick="go('sim/${x[0]}')">${x[1]}</button>`).join('')}</div>
+ <div class="seg">${[['desc', 'Desconto'], ['alt', 'Alternativas'], ['min', 'Preço mínimo']].map(x => `<button class="${k === x[0] ? 'on' : ''}" onclick="go('sim/${x[0]}')">${x[1]}</button>`).join('')}</div>
  <div class="result" id="out" aria-live="polite"></div>
  <div class="box"><div class="lab">Seus números</div>
   ${F[k].map(f => `<div class="fld"><label for="i-${f[0]}">${f[1]}</label><div class="inp">${f[2] === 'R$' ? '<span>R$</span>' : ''}<input id="i-${f[0]}" inputmode="decimal" ${TOC[k + f[0]] ? 'data-t="1"' : 'data-pre="1"'} value="${esc(V[k][f[0]])}" oninput="this.dataset.t=1;TOC['${k}${f[0]}']=1;V['${k}']['${f[0]}']=this.value;calc()">${f[2] !== 'R$' ? `<span>${f[2]}</span>` : ''}</div></div>${k === 'alt' && f[0] === 'n' ? `<label class="chk"><input type="checkbox" ${V.av ? 'checked' : ''} onchange="V.av=this.checked;calc()"> A primeira parcela é à vista</label>` : ''}`).join('')}
@@ -323,7 +323,7 @@ function sim() {
  ${k === 'desc' ? '<p class="hint">Esta conta de desconto não inclui o custo de servir, como o alerta de margem mínima da Ada. O preço mínimo da Ada o inclui no piso, e a simulação de preço mínimo deste app também.</p>' : ''}
  <p class="hint">Os valores iniciais são de exemplo. Troque pelos seus e o cálculo muda na hora. Nada do que você digita sai do aparelho.</p>
  <div class="sec" style="margin-top:8px"><div><h2>Métodos que calculam</h2><p>Com as vendas da ${DB.meta.curto}</p></div></div>
- <div class="mlist">${Object.keys(CALC).map(x => `<button class="mi ok" onclick="go('m/${x}')">${mini(FT.m[x])}<span><b>${CALC[x].n}</b><small>${CALC[x].sub}</small></span><span class="go">${ic('right')}</span></button>`).join('')}</div>
+ <div class="mlist">${Object.keys(CALC).map(x => `<button class="mi ok" onclick="go('m/${x}')">${icS(x, 'lis')}<span><b>${CALC[x].n}</b><small>${CALC[x].sub}</small></span><span class="go">${ic('right')}</span></button>`).join('')}</div>
  <div style="padding:16px 20px 0"><button class="btn ghost wide" onclick="go('metodos')">Ver os métodos e o que a Ada pede em cada um ${ic('right')}</button></div>`;
   calc();
 }
@@ -382,7 +382,7 @@ function metodos() {
  <div class="sec" style="margin-top:30px"><div><h2>Com os dados da ${DB.meta.curto}</h2></div></div>
  <p class="nota" style="font-size:14px">Das ${tot} análises destes ${DB.metodos.length} métodos, ${cl} ${cl === 1 ? 'calcula' : 'calculam'} no aparelho, com as vendas, o DRE e o orçamento da ${DB.meta.curto}, ${gr} ${gr === 1 ? 'abre' : 'abrem'} uma análise gravada e ${pd} ${pd === 1 ? 'pede' : 'pedem'} dados que a empresa de demonstração não traz no formato que o método usa, e cada uma diz o que a Ada precisa receber da sua empresa.</p>
  ${DB.metodos.map(m => `<div class="mh"><small>Método</small><h2>${m.nome}</h2><p>${(c1 => `${c1} ${c1 === 1 ? 'calcula' : 'calculam'}`)(m.itens.filter(i => i.ir && !i.ir.startsWith('a/')).length)}, ${(c2 => `${c2} ${c2 === 1 ? 'abre' : 'abrem'}`)(m.itens.filter(i => i.ir && i.ir.startsWith('a/')).length)} análise gravada e ${(c3 => `${c3} ${c3 === 1 ? 'pede' : 'pedem'}`)(m.itens.filter(i => !i.ir).length)} dado, de ${m.itens.length}</p></div>
- <div class="mlist">${m.itens.map(i => i.ir ? `<button class="mi ok" onclick="go('${i.ir}')">${mini(fotoR(i.ir))}<span><b>${i.n}</b><small>${i.q}${i.ir.startsWith('a/') ? ', análise gravada' : ''}</small></span><span class="go">${ic('right')}</span></button>` : `<div class="mi no">${ic('lock')}<span><b>${i.n}</b>${i.q ? `<small>${i.q}</small>` : ''}<small>A Ada pede ${i.pede}</small>${i.ver && byId(i.ver) ? `<button class="tbtn" onclick="open_(${i.ver})">Na Trigalis, veja ${byId(i.ver).s}</button>` : ''}</span></div>`).join('')}</div>`).join('')}
+ <div class="mlist">${m.itens.map(i => i.ir ? `<button class="mi ok" onclick="go('${i.ir}')">${miniR(i.ir)}<span><b>${i.n}</b><small>${i.q}${i.ir.startsWith('a/') ? ', análise gravada' : ''}</small></span><span class="go">${ic('right')}</span></button>` : `<div class="mi no">${ic('lock')}<span><b>${i.n}</b>${i.q ? `<small>${i.q}</small>` : ''}<small>A Ada pede ${i.pede}</small>${i.ver && byId(i.ver) ? `<button class="tbtn" onclick="open_(${i.ver})">Na Trigalis, veja ${byId(i.ver).s}</button>` : ''}</span></div>`).join('')}</div>`).join('')}
  <div class="cta">${foto('painel')}<h3>${perfil().cta}</h3><button onclick="cta()">${perfil().b}</button></div>`;
 }
 

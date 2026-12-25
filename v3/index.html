@@ -15,8 +15,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
-<link rel="stylesheet" href="r19/app.css">
-<link rel="stylesheet" href="r19/visual.css">
+<link rel="stylesheet" href="r20/app.css">
+<link rel="stylesheet" href="r20/visual.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -26,6 +26,7 @@
 </defs></svg>
 <div class="phone">
   <div class="load" id="load">Carregando a demonstração</div>
+  <script>setTimeout(function () { var l = document.getElementById("load"); if (l && l.textContent === "Carregando a demonstração") l.textContent = "Está demorando mais que o normal. Verifique a conexão e abra o app de novo."; }, 15000);</script>
   <section class="screen" id="s-inicio"></section>
   <section class="screen" id="s-analises"></section>
   <section class="screen" id="s-a"></section>
@@ -41,13 +42,13 @@
   <div class="toast" id="toast" role="status"></div>
 </div>
 <noscript>Este app precisa de JavaScript ligado.</noscript>
-<script src="r19/fotos.js"></script>
-<script src="r19/motor.js"></script>
-<script src="r19/painel.js"></script>
-<script src="r19/app.js"></script>
-<script src="r19/telas.js"></script>
-<script src="r19/calculos.js"></script>
-<script src="r19/entrada.js"></script>
+<script src="r20/fotos.js"></script>
+<script src="r20/motor.js"></script>
+<script src="r20/painel.js"></script>
+<script src="r20/app.js"></script>
+<script src="r20/telas.js"></script>
+<script src="r20/calculos.js"></script>
+<script src="r20/entrada.js"></script>
 <script>inicia();</script>
 </body>
 </html>
