@@ -1,7 +1,7 @@
 /* Todos os métodos da Ada, com o nome e a descrição de cada análise. Nenhuma conta é feita aqui */
 let IC = null;
 const IMET = { 'Estratégia': 'gauge', 'Marketing e Vendas': 'bars', 'Finanças': 'wallet', 'Gestão e Organização': 'people' };
-async function carregaMetodos() { try { const r = await fetch('dados/exemplos/indice.json?v=21'); if (!r.ok) throw new Error('indice'); IC = await r.json(); } catch (e) { IC = null; } }
+async function carregaMetodos() { try { const r = await fetch('dados/exemplos/indice.json?v=23'); if (!r.ok) throw new Error('indice'); IC = await r.json(); } catch (e) { IC = null; } }
 const metK = id => IC && IC.met.find(m => m.id === id);
 const totalK = () => (IC ? IC.met.reduce((s, m) => s + m.an.length, 0) : 0);
 const barraK = (m, t) => `<div class="bar"><button class="back" onclick="back()" aria-label="Voltar">${ic('left')}</button><span class="chip">${ic(IMET[m.fn] || 'check', 'width:15px;height:15px')} ${esc(t)}</span></div>`;

@@ -24,7 +24,7 @@ const CALC = {
 const TCALC = { '2.3': ['pre', 'Preço'], '3.1': ['com', 'Custo de servir'], '5.4': ['ind', 'Indicadores'] };
 Object.values(CALC).forEach(c => { [c.t, c.tag] = TCALC[c.cod]; });
 let XS = null;
-async function carregaSimular() { try { const r = await fetch('dados/exemplos/simular.json?v=21'); if (!r.ok) throw new Error('simular'); XS = JSON.parse(await r.text(), (k, v) => typeof v === 'string' ? nbn(v) : v); } catch (e) { XS = null; } }
+async function carregaSimular() { try { const r = await fetch('dados/exemplos/simular.json?v=23'); if (!r.ok) throw new Error('simular'); XS = JSON.parse(await r.text(), (k, v) => typeof v === 'string' ? nbn(v) : v); } catch (e) { XS = null; } }
 const semX = () => caixa('Exemplo indisponível', '<div class="ans">Não foi possível carregar este exemplo. Verifique a conexão e abra o app de novo.</div>');
 const parX = us => `<ul>${us.map(x => `<li><span>${x[0]}</span><b class="val${x[1].length > 18 ? ' lg' : ''}">${x[1]}</b></li>`).join('')}</ul>`;
 const resX = x => `<div class="result"><div class="lab">${x.lab}</div><div class="big val">${x.big}</div><div class="bigl">${x.bigl}</div>${x.us.length ? parX(x.us) : ''}</div>`;

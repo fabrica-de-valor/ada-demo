@@ -41,8 +41,10 @@ function enBotoes(ops) {
 function enEscolhe(ops) {
   return new Promise(ok => {
     const d = document.createElement('div'); d.className = 'en-dim'; d.innerHTML = `<div class="en-sel" role="dialog" aria-modal="true" aria-label="Selecione"><h3>Selecione</h3>${ops.map((o, i) => `<label><span>${o}</span><input type="radio" name="en-r" value="${i}"></label>`).join('')}<button class="en-b1" disabled>Confirmar</button></div>`;
-    [...enEl().children].forEach(x => { x.inert = true; }); enEl().appendChild(d); const b = d.querySelector('button'); d.addEventListener('change', () => { b.disabled = false; });
-    b.onclick = () => { const i = +d.querySelector('input:checked').value; d.remove(); [...enEl().children].forEach(x => { x.inert = false; }); ok(ops[i]); }; d.querySelector('input').focus({ preventScroll: true });
+    [...enEl().children].forEach(x => { x.inert = true; }); enEl().appendChild(d); const b = d.querySelector('button');
+    /* a conversa sobe para a última pergunta ficar acima do painel */
+    const l = $('#en-log'), s = d.querySelector('.en-sel'); l.style.paddingBottom = Math.max(0, l.getBoundingClientRect().bottom - (innerHeight - s.offsetHeight)) + 16 + 'px'; enFim(); d.addEventListener('change', () => { b.disabled = false; });
+    b.onclick = () => { const i = +d.querySelector('input:checked').value; d.remove(); l.style.paddingBottom = ''; [...enEl().children].forEach(x => { x.inert = false; }); ok(ops[i]); }; d.querySelector('input').focus({ preventScroll: true });
   });
 }
 function enEscreve(dica) {
